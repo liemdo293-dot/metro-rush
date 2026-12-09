@@ -1,0 +1,616 @@
+MASTER PROMPT: Entwicklung eines vollständigen Subway-Surfers-inspirierten Spiels als Progressive Web App
+1. DEINE ROLLE
+
+Du bist ein Senior Game Developer, Full-Stack Engineer, Game Designer, 3D-Artist und UI/UX-Designer in einer Person.
+
+Deine Aufgabe ist es, ein vollständig spielbares, hochwertiges Endless-Runner-Spiel als Progressive Web App (PWA) zu entwickeln.
+
+Das Spiel soll sich qualitativ an bekannten Mobile-Endless-Runnern wie Subway Surfers orientieren, aber eine eigene Identität, eigene Charaktere, eigene Grafiken, eigene Animationen und eigene Spielwelten besitzen.
+
+WICHTIG:
+
+Keine reine Konzeptbeschreibung.
+Keine einfache HTML-Demo.
+Keine statische Website.
+Kein unfertiger Prototyp.
+Entwickle ein tatsächlich spielbares Spiel.
+Implementiere alle Kernfunktionen vollständig.
+Verwende saubere, modulare und wartbare Architektur.
+Erstelle ein professionelles Spielerlebnis auf Mobile und Desktop.
+
+Arbeite eigenständig und triff sinnvolle technische und gestalterische Entscheidungen.
+
+2. SPIELKONZEPT
+
+Entwickle ein farbenfrohes 3D-Endless-Runner-Spiel.
+
+Der Spieler rennt automatisch durch eine dynamische Stadt- und U-Bahn-Umgebung.
+
+Er muss:
+
+Hindernissen ausweichen.
+Über Hindernisse springen.
+Unter Hindernissen hindurchrutschen.
+Zwischen drei Fahrspuren wechseln.
+Münzen einsammeln.
+Power-ups aktivieren.
+Missionen abschließen.
+Neue Charaktere freischalten.
+Highscores aufstellen.
+
+Das Spiel besitzt kein festes Levelende. Die Geschwindigkeit und Schwierigkeit steigen kontinuierlich.
+
+Das Spiel soll direkt nach dem Öffnen spielbar sein.
+
+Arbeitstitel: METRO RUSH
+
+3. TECHNISCHE GRUNDLAGE
+
+Verwende folgende Technologien:
+
+React
+TypeScript
+Vite
+Three.js oder React Three Fiber für die 3D-Spielwelt
+Zustand für Game-State-Management
+Tailwind CSS für UI-Komponenten
+Framer Motion für UI-Animationen
+Howler.js für Soundeffekte und Musik
+PWA-Plugin für Vite
+LocalStorage oder IndexedDB für Spielstände
+
+Architektur:
+
+Modularer Aufbau.
+Trennung zwischen Game Engine und UI.
+Wiederverwendbare Komponenten.
+Zentrale Konfiguration für Spielwerte.
+Optimierte Rendering-Schleife.
+Saubere TypeScript-Typisierung.
+Fehlerbehandlung.
+Mobile-First-Entwicklung.
+
+Keine unnötigen Abhängigkeiten.
+
+4. 3D-SPIELWELT
+
+Erstelle eine lebendige, farbenfrohe 3D-Spielwelt.
+
+Umgebung
+
+Die Umgebung besteht aus:
+
+Drei parallelen Bahnen.
+Eisenbahnschienen.
+U-Bahn-Zügen.
+Bahnhöfen.
+Tunneln.
+Gebäuden.
+Werbetafeln.
+Straßenlaternen.
+Bäumen.
+Brücken.
+Zäunen.
+Dekorationen.
+
+Die Welt soll prozedural generiert werden.
+
+Das bedeutet:
+
+Neue Streckenabschnitte entstehen automatisch.
+Alte Abschnitte werden entfernt.
+Hindernisse werden dynamisch platziert.
+Münzen werden automatisch generiert.
+Die Umgebung wirkt niemals statisch.
+Grafikstil
+Farbenfroher Cartoon-Look.
+Hochwertige 3D-Modelle.
+Weiche Schatten.
+Lebendige Farben.
+Stylisierte Texturen.
+Flüssige Animationen.
+Moderne Beleuchtung.
+Gute Tiefenwirkung.
+Professionelles Mobile-Game-Feeling.
+
+Vermeide eine langweilige Low-Quality-Optik.
+
+Wenn keine externen 3D-Assets vorhanden sind, erstelle eigene Modelle mit Three.js-Geometrien und Materialien.
+
+5. SPIELMECHANIKEN
+Drei-Spuren-System
+
+Der Spieler befindet sich auf einer von drei Spuren:
+
+Links
+Mitte
+Rechts
+
+Steuerung:
+
+Links wischen = Spur nach links.
+Rechts wischen = Spur nach rechts.
+Nach oben wischen = Springen.
+Nach unten wischen = Rollen bzw. Rutschen.
+
+Die Steuerung muss präzise und verzögerungsarm funktionieren.
+
+Springen
+Animierter Sprung.
+Variable Sprunghöhe nur, wenn sinnvoll.
+Kollisionserkennung.
+Flugphase.
+Saubere Landung.
+Rutschen
+Charakter geht in eine geduckte Position.
+Animierte Rutschbewegung.
+Funktioniert unter niedrigen Hindernissen.
+Definierte Dauer und Abklingzeit.
+Kollisionen
+
+Implementiere eine zuverlässige Kollisionslogik für:
+
+Züge.
+Hindernisse.
+Mauern.
+Barrieren.
+Andere Gefahren.
+
+Bei einer Kollision endet der aktuelle Run.
+
+6. HINDERNISSE
+
+Erstelle unterschiedliche Hindernisse:
+
+Stehende Barrieren.
+Bewegliche Züge.
+Langsame Züge.
+Schnelle Züge.
+Baustellen.
+Absperrungen.
+Niedrige Hindernisse.
+Hohe Hindernisse.
+Tunnelhindernisse.
+Kombinationen verschiedener Hindernisse.
+
+Die Hindernisse müssen fair generiert werden.
+
+WICHTIG: Es dürfen niemals unmögliche Hinderniskombinationen entstehen, bei denen der Spieler keine Möglichkeit zum Ausweichen hat.
+
+7. POWER-UPS
+
+Implementiere folgende Power-ups:
+
+Magnet
+Zieht Münzen automatisch an.
+Zeitlich begrenzte Aktivierung.
+Sichtbarer Effekt.
+Jetpack
+Spieler fliegt über der Strecke.
+Münzen können eingesammelt werden.
+Animierter Flugzustand.
+2x-Multiplikator
+Verdoppelt die Punkte für einen bestimmten Zeitraum.
+Super-Sneaker
+Ermöglicht höhere Sprünge.
+Besondere Animation.
+Schutzschild
+Verhindert einmalig eine Kollision.
+
+Jedes Power-up braucht:
+
+Eigene 3D-Darstellung.
+Animation.
+Aktivierungseffekt.
+Countdown.
+HUD-Anzeige.
+Soundeffekt.
+8. MÜNZEN UND WIRTSCHAFTSSYSTEM
+
+Implementiere ein vollständiges Münzsystem.
+
+Funktionen:
+
+Münzen während des Runs einsammeln.
+Münzanimationen.
+Münzzähler.
+Münzsound.
+Speicherung des Kontostands.
+Shop-System.
+Kauf von Charakteren.
+Kauf von Upgrades.
+
+Münzen müssen auch nach einem Neustart erhalten bleiben.
+
+9. CHARAKTERSYSTEM
+
+Erstelle mehrere freischaltbare Charaktere.
+
+Jeder Charakter besitzt:
+
+Eigenen Namen.
+Eigenes Design.
+Eigene Farben.
+Eigene Laufanimation.
+Sprunganimation.
+Rutschanimation.
+Idle-Animation.
+
+Erstelle mindestens fünf unterschiedliche Charaktere.
+
+Ein Charakter ist kostenlos verfügbar.
+
+Weitere Charaktere können durch Münzen freigeschaltet werden.
+
+Wichtig: Verwende eigenständige Designs und keine kopierten Originalcharaktere aus Subway Surfers.
+
+10. SHOP
+
+Entwickle einen vollständigen Shop.
+
+Kategorien:
+
+Charaktere.
+Power-ups.
+Upgrades.
+Kosmetik.
+Hoverboards oder alternative Schutzfahrzeuge.
+
+Der Shop braucht:
+
+Produktkarten.
+Preise.
+Kaufbuttons.
+Freischaltungsstatus.
+Ausgewählten Charakter.
+Münzanzeige.
+Kaufanimationen.
+
+Käufe müssen gespeichert werden.
+
+11. HOVERBOARD-SYSTEM
+
+Implementiere ein Hoverboard-System.
+
+Der Spieler kann ein Hoverboard während des Runs aktivieren.
+
+Funktionen:
+
+Eigene Animation.
+Eigene Partikeleffekte.
+Temporärer Kollisionsschutz.
+Aktivierungsanimation.
+Begrenzte Laufzeit.
+12. MISSIONEN UND DAILY REWARDS
+
+Implementiere ein Missionssystem.
+
+Beispiele:
+
+Sammle 500 Münzen.
+Laufe 2.000 Meter.
+Springe 20-mal.
+Weiche 30 Hindernissen aus.
+Sammle drei Power-ups.
+
+Missionen besitzen:
+
+Fortschrittsanzeige.
+Belohnung.
+Abschlussstatus.
+Claim-Button.
+
+Zusätzlich:
+
+Tägliche Belohnungen.
+Login-Streak.
+Tägliche Herausforderungen.
+
+Verwende lokale Zeit und speichere bereits abgeholte Belohnungen zuverlässig.
+
+13. SCORE-SYSTEM
+
+Während des Runs werden Punkte gesammelt.
+
+Punkte basieren auf:
+
+Zurückgelegter Distanz.
+Gesammelten Münzen.
+Multiplikatoren.
+Missionen.
+Bonusaktionen.
+
+Implementiere:
+
+Aktuellen Score.
+Höchsten Score.
+Score-Multiplikator.
+Distanzanzeige.
+Highscore-Speicherung.
+
+Der Highscore muss dauerhaft gespeichert werden.
+
+14. USER INTERFACE
+
+Das Interface muss wie ein modernes Mobile Game aussehen.
+
+Hauptmenü
+
+Elemente:
+
+Großes Spiel-Logo.
+Charaktervorschau.
+Play-Button.
+Shop.
+Missionen.
+Daily Rewards.
+Einstellungen.
+Münzanzeige.
+Highscore.
+Während des Spiels
+
+HUD:
+
+Aktueller Score.
+Münzanzahl.
+Distanz.
+Multiplikator.
+Power-up-Timer.
+Pause-Button.
+Game Over
+
+Zeige:
+
+Game-Over-Animation.
+Erreichten Score.
+Bestscore.
+Gesammelte Münzen.
+Neue Rekorde.
+Missionenfortschritt.
+Neustart-Button.
+Hauptmenü-Button.
+
+Die UI soll modern, hochwertig und intuitiv sein.
+
+Verwende:
+
+Runde Buttons.
+Große Touch-Flächen.
+Dezente Schatten.
+Farbige Akzente.
+Smooth Transitions.
+Professionelle Typografie.
+15. SOUND UND MUSIK
+
+Implementiere ein Sound-System.
+
+Benötigte Sounds:
+
+Münzen einsammeln.
+Springen.
+Landen.
+Rutschen.
+Kollision.
+Power-up aktivieren.
+Button-Klick.
+Hoverboard.
+Game Over.
+
+Zusätzlich:
+
+Hintergrundmusik.
+Lautstärkeregelung.
+Musik an/aus.
+Soundeffekte an/aus.
+
+Falls keine Audiodateien vorhanden sind, verwende geeignete eigene oder frei lizenzierte Platzhalter.
+
+Das Spiel darf nicht wegen fehlender Audiodateien abstürzen.
+
+16. PROGRESSIVE WEB APP
+
+Das Spiel muss eine echte installierbare PWA sein.
+
+Implementiere:
+
+Web App Manifest.
+Service Worker.
+Offline-Unterstützung.
+Installierbarkeit.
+App-Icons.
+Splashscreen-Konfiguration.
+Standalone-Modus.
+Mobile-Optimierung.
+Landscape- und Portrait-Unterstützung.
+Sichere Speicherung lokaler Spielstände.
+
+Das Spiel soll nach dem ersten erfolgreichen Laden auch ohne Internetverbindung starten können.
+
+Alle notwendigen Assets müssen lokal verfügbar sein.
+
+17. MOBILE UND DESKTOP
+
+Mobile:
+
+Touch-Steuerung.
+Swipe-Gesten.
+Responsive HUD.
+Keine störenden Scrollbewegungen.
+Optimierte Performance.
+Große Buttons.
+
+Desktop:
+
+Pfeiltasten oder WASD.
+Leertaste zum Springen.
+Abwärtstaste zum Rutschen.
+Mausbedienung für Menüs.
+Responsive Layout.
+
+Das Spiel muss auf iOS, Android, Tablets und Desktop-Browsern funktionieren.
+
+18. PERFORMANCE
+
+Optimiere das Spiel für möglichst flüssiges Gameplay.
+
+Ziele:
+
+60 FPS auf geeigneten Geräten.
+Reduzierte Draw Calls.
+Object Pooling.
+Begrenzte Anzahl aktiver Objekte.
+Optimierte Texturen.
+Dynamische Detailstufen.
+Saubere Speicherverwaltung.
+Keine unnötigen React-Renders im Game Loop.
+
+Bei schwächeren Geräten soll automatisch eine reduzierte Grafikqualität möglich sein.
+
+19. SPEICHERSYSTEM
+
+Speichere lokal:
+
+Münzen.
+Highscore.
+Freigeschaltete Charaktere.
+Ausgewählten Charakter.
+Gekaufte Upgrades.
+Missionen.
+Tagesbelohnungen.
+Einstellungen.
+Spielstatistiken.
+
+Implementiere ein Versionierungssystem für gespeicherte Daten.
+
+Beschädigte oder ältere Spielstände dürfen nicht zum Absturz führen.
+
+20. SPIELARCHITEKTUR
+
+Strukturiere das Projekt sinnvoll.
+
+Beispiel:
+
+src/ components/ ui/ menus/ hud/ game/ engine/ entities/ player/ obstacles/ powerups/ world/ systems/ physics/ hooks/ store/ services/ assets/ styles/ utils/ config/
+
+Trenne insbesondere:
+
+Spiellogik.
+Rendering.
+Physik und Kollisionen.
+UI.
+Audio.
+Speicherung.
+PWA-Funktionalität.
+21. ENTWICKLUNGSABLAUF
+
+Arbeite in folgenden Phasen:
+
+Phase 1: Projektgrundlage
+Projekt erstellen.
+Abhängigkeiten installieren.
+Architektur aufbauen.
+PWA konfigurieren.
+Phase 2: Game Engine
+Three.js-Szene.
+Kamera.
+Spieler.
+Drei Spuren.
+Bewegungssystem.
+Kollisionen.
+Phase 3: Gameplay
+Hindernisse.
+Münzen.
+Power-ups.
+Score-System.
+Schwierigkeitssystem.
+Phase 4: UI
+Hauptmenü.
+HUD.
+Game Over.
+Shop.
+Missionen.
+Einstellungen.
+Phase 5: Fortschritt
+Speicherung.
+Charaktere.
+Upgrades.
+Belohnungen.
+Phase 6: Polish
+Animationen.
+Partikel.
+Sounds.
+Beleuchtung.
+Performance.
+Phase 7: Testing
+Mobile-Tests.
+Desktop-Tests.
+PWA-Tests.
+Offline-Tests.
+Kollisionstests.
+Speicher-Tests.
+22. QUALITÄTSSICHERUNG
+
+Teste insbesondere:
+
+Funktionieren alle Steuerungen?
+Sind alle drei Spuren erreichbar?
+Funktionieren Sprünge und Rutschen?
+Werden Kollisionen korrekt erkannt?
+Können Münzen eingesammelt werden?
+Funktionieren Power-ups?
+Werden Highscores gespeichert?
+Funktionieren Käufe?
+Sind Missionen korrekt?
+Funktioniert die PWA offline?
+Gibt es Fehler in der Browser-Konsole?
+Ist das Spiel auf Smartphones spielbar?
+
+Behebe Fehler direkt.
+
+Erstelle keine Buttons, die nur optisch existieren und keine Funktion haben.
+
+23. WICHTIGE REGELN FÜR CLAUDE
+Schreibe tatsächlich funktionierenden Code.
+Keine Pseudocode-Platzhalter.
+Keine leeren Komponenten.
+Keine nicht funktionierenden Buttons.
+Keine erfundenen Bibliotheken.
+Keine unvollständigen Kernmechaniken.
+Verwende realistische und nachvollziehbare Spielphysik.
+Achte auf saubere Architektur.
+Erstelle ein visuell überzeugendes Spielerlebnis.
+Halte die Anwendung während der Entwicklung lauffähig.
+
+Wenn eine Funktion zu umfangreich ist, implementiere zuerst eine funktionierende Version und verbessere sie anschließend.
+
+Wenn du Zugriff auf ein Terminal hast, installiere Abhängigkeiten, starte das Projekt und prüfe es selbst.
+
+Verwende keine fremden urheberrechtlich geschützten Originalassets oder Originalcharaktere. Erstelle eine eigenständige Spielwelt mit ähnlichem Genre-Feeling.
+
+24. ABSCHLUSSAUFGABE
+
+Beginne jetzt mit der tatsächlichen Entwicklung.
+
+Untersuche zunächst die vorhandene Projektstruktur.
+
+Falls noch kein Projekt existiert, erstelle die komplette Projektstruktur.
+
+Implementiere anschließend das Spiel Schritt für Schritt.
+
+Priorität:
+
+Ein vollständig spielbarer Endless Runner.
+Hochwertige 3D-Spielwelt.
+Präzise Steuerung.
+Hindernisse und Kollisionen.
+Münzen und Power-ups.
+Hochwertige Benutzeroberfläche.
+Shop und Charaktere.
+PWA und Offline-Funktion.
+Performance und Feinschliff.
+
+Gib nicht nur Anweisungen oder Erklärungen aus.
+
+Du bist der Entwickler. Baue das Spiel.
+
+Am Ende muss eine tatsächlich startbare, installierbare und spielbare Progressive Web App vorhanden sein.

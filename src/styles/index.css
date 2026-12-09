@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@import "@fontsource/fredoka/latin-400.css";
+@import "@fontsource/fredoka/latin-500.css";
+@import "@fontsource/fredoka/latin-600.css";
+@import "@fontsource/fredoka/latin-700.css";
+
+@theme {
+  --font-game: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --color-ink: #2b1055;
+  --color-sun: #ffd23d;
+  --color-tangerine: #ff7a18;
+  --color-berry: #ff2d78;
+  --color-sky: #3dc3ff;
+  --color-mint: #2ee6a6;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #2b1055;
+  font-family: var(--font-game);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* 3D-Spielbutton mit "Druck"-Effekt */
+.btn-3d {
+  position: relative;
+  border-radius: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 6px 0 var(--btn-shadow, #b45309), 0 10px 18px rgba(0, 0, 0, 0.25);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+}
+.btn-3d:active:not(:disabled) {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 var(--btn-shadow, #b45309), 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+.btn-3d:hover:not(:disabled) { filter: brightness(1.06); }
+.btn-3d:disabled { filter: grayscale(0.6) brightness(0.9); opacity: 0.7; }
+.btn-3d:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.text-outline {
+  text-shadow: 0 3px 0 #2b1055, 2px 2px 0 #2b1055, -2px 2px 0 #2b1055, 2px -1px 0 #2b1055, -2px -1px 0 #2b1055;
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(246, 240, 255, 0.95));
+}
+
+.scroll-area {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+.scroll-area::-webkit-scrollbar { width: 6px; }
+.scroll-area::-webkit-scrollbar-thumb { background: rgba(43, 16, 85, 0.25); border-radius: 3px; }
+
+.safe-top { padding-top: max(env(safe-area-inset-top), 0.75rem); }
+.safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 0.75rem); }
+.safe-x { padding-left: max(env(safe-area-inset-left), 0.75rem); padding-right: max(env(safe-area-inset-right), 0.75rem); }
+
+input[type="range"] { accent-color: #ff2d78; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
